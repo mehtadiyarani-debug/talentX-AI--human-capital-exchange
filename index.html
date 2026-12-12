@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentX — Human Capital Exchange</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">T</div> talentX</div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+    <button class="active" data-view="overview">▦ &nbsp; Overview</button>
+    <button data-view="people">♙ &nbsp; People & skills</button>
+    <button data-view="projects">▤ &nbsp; Projects</button>
+    <button data-view="matching">✧ &nbsp; Talent matching</button>
+    <button data-view="gaps">◫ &nbsp; Skill gaps</button>
+  </nav></div>
+  <div><div class="navlabel">ACCOUNT</div><nav class="nav"><button data-view="myprofile">◎ &nbsp; My profile</button></nav></div>
+  <div class="side-note"><strong>People are more than job titles.</strong>Discover skills, connect opportunity and grow talent from within.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Overview</b></div><div class="user"><button class="secondary reset-button" onclick="resetDemo()" title="Restore original sample data">Reset demo</button><span class="muted small">Nimbus Retail</span><div class="avatar">HR</div></div></header>
+<div class="content">
+<section class="view active" id="overview">
+ <div class="pagehead"><div><div class="eyebrow">Talent intelligence</div><h1>Good morning, HR team 👋</h1><p class="sub">See the skills already inside your organisation — and put them to work.</p></div><div class="actions"><button class="secondary" onclick="openProject()">＋ Add project</button><button onclick="go('matching')">Find talent&nbsp; →</button></div></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top"><span>Employees mapped</span><span class="stat-icon">♙</span></div><div class="stat-num" id="statPeople">12</div><div class="trend">↑ Skill profiles available</div></div>
+  <div class="card"><div class="stat-top"><span>Verified skills</span><span class="stat-icon">✧</span></div><div class="stat-num" id="statSkills">68</div><div class="trend">Evidence-backed capabilities</div></div>
+  <div class="card"><div class="stat-top"><span>Open projects</span><span class="stat-icon">▤</span></div><div class="stat-num" id="statProjects">3</div><div class="trend">Across business teams</div></div>
+  <div class="card"><div class="stat-top"><span>Internal fill rate</span><span class="stat-icon">↗</span></div><div class="stat-num" id="statFill">75%</div><div class="trend">3 of 4 demo roles matched</div></div>
+ </div>
+ <div class="grid cols">
+  <div class="card"><div class="cardhead"><h2>Skills needed across planned projects</h2><span class="pill">Live demo data</span></div><div class="role-list" id="demandBars"></div></div>
+  <div class="card"><div class="cardhead"><h2>Workforce snapshot</h2><span class="muted small">12 sample employees</span></div><div style="display:flex;align-items:center;gap:18px;margin:12px 0 20px"><div style="width:112px;height:112px;border-radius:50%;background:conic-gradient(#4169e1 0 38%,#22a477 38% 68%,#e9b44c 68% 86%,#e9edf4 86%);display:grid;place-items:center"><div style="background:#fff;border-radius:50%;width:78px;height:78px;display:grid;place-items:center;font-size:22px;font-weight:800">68</div></div><div class="small"><div style="margin:8px 0"><span style="color:#4169e1">●</span> Technical <b>38%</b></div><div style="margin:8px 0"><span style="color:#22a477">●</span> Business <b>30%</b></div><div style="margin:8px 0"><span style="color:#e9b44c">●</span> Data & analytics <b>18%</b></div><div style="margin:8px 0"><span style="color:#cbd2df">●</span> Other <b>14%</b></div></div></div><div class="notice">💡 <b>Hidden talent found:</b> A Finance Analyst has time-series forecasting evidence from a previous demand-planning project.</div><button class="secondary" style="width:100%" onclick="go('people')">Explore employee skills</button></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Recent project staffing</h2><button class="ghost" onclick="go('projects')">View all →</button></div><div class="tablewrap"><table class="table"><thead><tr><th>Project</th><th>Required roles</th><th>Internal matches</th><th>Status</th></tr></thead><tbody id="recentProjects"></tbody></table></div></div>
+</section>
+<section class="view" id="people">
+ <div class="pagehead"><div><div class="eyebrow">People directory</div><h1>People & skills</h1><p class="sub">Search employee capabilities, proficiency and the evidence behind each skill.</p></div><div class="actions"><button onclick="openEmployee()">＋ Add employee</button></div></div>
+ <div class="card"><div class="toolbar"><input id="peopleSearch" class="field search" placeholder="Search name, role or skill…" oninput="renderPeople()"><select id="teamFilter" class="field" onchange="renderPeople()"><option value="">All teams</option><option>Engineering</option><option>Finance</option><option>Customer</option><option>Design</option><option>Operations</option><option>Product</option></select></div><div class="tablewrap"><table class="table"><thead><tr><th>Employee</th><th>Team / title</th><th>Skills</th><th>Profile confidence</th><th></th></tr></thead><tbody id="peopleRows"></tbody></table></div></div>
+</section>
+<section class="view" id="projects">
+ <div class="pagehead"><div><div class="eyebrow">Project intake</div><h1>Projects</h1><p class="sub">Describe the work. TalentX translates it into skills and finds people who can deliver.</p></div><button onclick="openProject()">＋ New project</button></div>
+ <div id="projectCards" class="grid two"></div>
+</section>
+<section class="view" id="matching">
+ <div class="pagehead"><div><div class="eyebrow">AI-assisted discovery</div><h1>Talent matching</h1><p class="sub">Rank internal candidates using skill fit, evidence strength and availability.</p></div></div>
+ <div class="card"><div class="formgrid"><div class="formgroup full"><label>Choose a project</label><select class="field" id="matchProject" onchange="renderMatches()"></select></div></div><div class="notice" style="margin-top:14px">Matches are recommendations, not employment decisions. A manager must review evidence, confirm availability and approve every assignment.</div><div id="matchSummary"></div><div id="matchResults"></div></div>
+</section>
+<section class="view" id="gaps">
+ <div class="pagehead"><div><div class="eyebrow">Workforce planning</div><h1>Skill gaps</h1><p class="sub">Compare project demand with evidenced internal capability and plan the next step.</p></div></div>
+ <div class="grid stats"><div class="card"><div class="stat-top">Skills in demand</div><div class="stat-num">8</div><div class="muted small">Across active projects</div></div><div class="card"><div class="stat-top">Covered internally</div><div class="stat-num">6</div><div class="muted small">At required proficiency</div></div><div class="card"><div class="stat-top">Priority gaps</div><div class="stat-num" id="gapCount">2</div><div class="muted small">Need a staffing plan</div></div><div class="card"><div class="stat-top">Potential internal moves</div><div class="stat-num">3</div><div class="muted small">Subject to manager approval</div></div></div>
+ <div class="card"><div class="cardhead"><h2>Demand vs available skills</h2><span class="muted small">Illustrative project portfolio</span></div><div class="tablewrap"><table class="table"><thead><tr><th>Skill</th><th>Demand</th><th>Available</th><th>Gap</th><th>Suggested next step</th></tr></thead><tbody id="gapRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:16px"><div class="cardhead"><h2>Decision support</h2><span class="pill amber">Human review required</span></div><div class="grid two"><div><b>Train</b><p class="muted small">For adjacent skills with a short learning path. Example: SQL analyst → data engineering foundations.</p></div><div><b>Move</b><p class="muted small">For employees whose evidenced skills fit a project and whose current manager confirms capacity.</p></div><div><b>Hire</b><p class="muted small">For specialist gaps with no credible internal candidate or a time-critical delivery need.</p></div><div><b>Do not automate decisions</b><p class="muted small">No protected attributes are used. Employees can review and correct their own profiles.</p></div></div></div>
+</section>
+<section class="view" id="myprofile">
+ <div class="pagehead"><div><div class="eyebrow">Employee workspace</div><h1>My profile</h1><p class="sub">Your skills should grow as you do. Review evidence and tell us what has changed.</p></div><button onclick="editMyProfile()">✎ Update profile</button></div>
+ <div class="card" id="myProfileCard"></div>
+ <div class="notice" style="margin-top:16px">🔒 Privacy promise: This demo uses fictional data. In production, employees would only see and edit their own profile. Skills are based on work evidence voluntarily shared or approved — never private messages or activity monitoring.</div>
+</section>
+<div class="footer">TalentX · Human Capital Exchange · Fictional demo data · Changes save in this browser only.</div>
+</div></main></div>
+<div class="modalback" id="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><div><div class="eyebrow">TalentX workspace</div><h2 id="modalTitle">Add project</h2></div><button class="ghost" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modalfoot"><button class="secondary" onclick="closeModal()">Cancel</button><button id="modalSave">Save</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body></html>
